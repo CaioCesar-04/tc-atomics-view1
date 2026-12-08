@@ -1,0 +1,36 @@
+TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 21 and seed 7180394784629689700 with 1 worker on 16 cores with 4018MB heap and 64MB offheap memory [pid: 17328] (Windows 11 10.0 amd64, Microsoft 17.0.18 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file C:\Users\caioc\OneDrive\Área de Trabalho\Trabalho TC\tc-atomics-view1\EscritaView1.tla
+Parsing file C:\Users\caioc\AppData\Local\Temp\tlc-12595672246392703317\Naturals.tla (jar:file:/C:/Users/caioc/OneDrive/%c3%81rea%20de%20Trabalho/Trabalho%20TC/tc-atomics-view1/ferramentas/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\caioc\AppData\Local\Temp\tlc-12595672246392703317\FiniteSets.tla (jar:file:/C:/Users/caioc/OneDrive/%c3%81rea%20de%20Trabalho/Trabalho%20TC/tc-atomics-view1/ferramentas/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\caioc\AppData\Local\Temp\tlc-12595672246392703317\_TLCTrace.tla (jar:file:/C:/Users/caioc/OneDrive/%c3%81rea%20de%20Trabalho/Trabalho%20TC/tc-atomics-view1/ferramentas/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file C:\Users\caioc\AppData\Local\Temp\tlc-12595672246392703317\Sequences.tla (jar:file:/C:/Users/caioc/OneDrive/%c3%81rea%20de%20Trabalho/Trabalho%20TC/tc-atomics-view1/ferramentas/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\caioc\AppData\Local\Temp\tlc-12595672246392703317\TLC.tla (jar:file:/C:/Users/caioc/OneDrive/%c3%81rea%20de%20Trabalho/Trabalho%20TC/tc-atomics-view1/ferramentas/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\caioc\AppData\Local\Temp\tlc-12595672246392703317\TLCExt.tla (jar:file:/C:/Users/caioc/OneDrive/%c3%81rea%20de%20Trabalho/Trabalho%20TC/tc-atomics-view1/ferramentas/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\caioc\AppData\Local\Temp\tlc-12595672246392703317\Integers.tla (jar:file:/C:/Users/caioc/OneDrive/%c3%81rea%20de%20Trabalho/Trabalho%20TC/tc-atomics-view1/ferramentas/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module EscritaView1
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module EscritaView1
+Starting... (2026-12-08 19:13:13)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-08 19:13:13.
+Progress(22) at 2026-12-08 19:13:16: 1.660.313 states generated (1.660.313 s/min), 374.148 distinct states found (374.148 ds/min), 74.336 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.6E-7
+  based on the actual fingerprints:  val = 9.2E-8
+4288561 states generated, 829232 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 41.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 3).
+Finished in 08s at (2026-12-08 19:13:21)

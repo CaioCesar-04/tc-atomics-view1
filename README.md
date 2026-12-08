@@ -11,7 +11,7 @@
 
 > **Propriedade:** "Apenas um worker por vez deve acessar `view[1]` para escrita."
 
-**A propriedade é VIOLADA.** O programa foi modelado em TLA+ com os 9 workers de `main14.2.js`. O verificador de modelos TLC encontrou execuções em que dois workers estão ao mesmo tempo no laço que escreve em `view[1]`. As saídas completas do TLC estão em [`resultados/`](resultados/).
+**A propriedade é VIOLADA.** O programa foi modelado em TLA+ com os 9 workers de `main14.2.js`. O verificador de modelos TLC encontrou execuções em que dois workers estão ao mesmo tempo no laço que escreve em `view[1]`. O conflito acontece só entre os workers: a thread principal nunca escreve junto com eles. As saídas completas do TLC estão em [`resultados/`](resultados/).
 
 ## Conteúdo do repositório
 
@@ -20,7 +20,8 @@
 | [`EscritaView1.tla`](EscritaView1.tla) | Especificação TLA+ do programa e da propriedade |
 | [`EscritaView1.cfg`](EscritaView1.cfg) | Configuração do TLC, cenário 1: o programa original |
 | [`EscritaView1_notify.cfg`](EscritaView1_notify.cfg) | Configuração do TLC, cenário 2: só execuções em que todo worker bloqueia no `wait` |
-| [`resultados/`](resultados/) | Saída do TLC para os dois cenários, sem edição |
+| [`EscritaView1_completo.cfg`](EscritaView1_completo.cfg) | Configuração do TLC, cenário 3: exploração de todos os estados |
+| [`resultados/`](resultados/) | Saída do TLC para os três cenários, sem edição |
 | [`codigo-original/`](codigo-original/) | `ex14.2.html`, `main14.2.js` e `worker14.2.js` fornecidos, sem alterações |
 | [`ferramentas/tla2tools.jar`](ferramentas/) | TLC v1.8.0, do projeto oficial [tlaplus/tlaplus](https://github.com/tlaplus/tlaplus) (licença MIT), incluído para rodar o modelo sem baixar nada |
 
@@ -150,22 +151,32 @@ EscritaExclusiva ==
 
 A fórmula diz: se os workers `a` e `b` estão escrevendo em `view[1]` no mesmo estado, então `a` e `b` são o mesmo worker. Ela é verificada como **invariante**, ou seja, precisa valer em todo estado alcançável (`□ EscritaExclusiva`). Também é verificado `TypeOK`, que confere os tipos das variáveis.
 
+Uma propriedade auxiliar confere que o conflito é mesmo entre workers, e não com a thread principal:
+
+```tla
+PrincipalSozinha ==
+    main = "incrementa" => \A w \in Workers : pc[w] # "escrevendo"
+```
+
+A fórmula diz: enquanto a principal está no laço que soma em `view[1]` (linhas 26-30), nenhum worker está escrevendo.
+
 ### Abstrações e por que elas não mudam a resposta
 
 - **Laços de 90.000 e 10.000 voltas viram um único estado** (`incrementa` e `escrevendo`). A propriedade pergunta se dois workers podem estar dentro do laço ao mesmo tempo, não quantas voltas eles dão. Além disso, o laço não toca em `view[0]`.
 - **As 9 chamadas a `postMessage` viram um passo só.** Durante elas `view[0]` vale 0, então nenhum worker passa do `wait`.
 - **O `setTimeout` (linhas 34-37) não é modelado.** Ele só lê `view[1]`.
 - **`crossOriginIsolated` é considerado verdadeiro.** Caso contrário, o programa para na linha 2 e não há o que verificar.
-- **A thread principal escreve em `view[1]`, mas não é um worker**, então fica fora da propriedade. Ela também só escreve antes da linha 31, quando `view[0]` ainda vale 0 e nenhum worker passou do `wait`.
+- **A thread principal escreve em `view[1]`, mas não é um worker**, então fica fora da propriedade. Ela também nunca escreve junto com um worker, o que o TLC confere no cenário 3 (`PrincipalSozinha`).
 
 ## 4. Resultado da verificação
 
-| Cenário | Configuração | Workers | `EscritaExclusiva` | Estados distintos explorados | Tamanho do contraexemplo |
-|---|---|---|---|---:|---:|
-| 1: programa original | `EscritaView1.cfg` | 9 | **violada** | 14.435 | 10 estados |
-| 2: todo worker bloqueia no `wait` | `EscritaView1_notify.cfg` | 9 | **violada** | 14.532 | 11 estados |
+| Cenário | Configuração | Workers | O que é verificado | Resultado | Estados distintos |
+|---|---|:-:|---|---|---:|
+| 1: programa original | `EscritaView1.cfg` | 9 | `EscritaExclusiva` | **violada**, contraexemplo de 10 estados | 14.435 até achar o erro |
+| 2: todo worker bloqueia no `wait` | `EscritaView1_notify.cfg` | 9 | `EscritaExclusiva` | **violada**, contraexemplo de 11 estados | 14.532 até achar o erro |
+| 3: exploração completa | `EscritaView1_completo.cfg` | 6 | `PrincipalSozinha` e ausência de deadlock | **valem** | 829.232, todos |
 
-O TLC faz busca em largura, então cada contraexemplo é o **mais curto possível**. Nas tabelas abaixo só aparecem `w1` e `w2`, porque os outros sete workers ficam `inativo` o tempo todo. O passo-a-passo completo está nos arquivos de [`resultados/`](resultados/).
+Nos cenários 1 e 2, o TLC para no primeiro erro. Como ele faz busca em largura, cada contraexemplo é o **mais curto possível**. Nas tabelas abaixo só aparecem `w1` e `w2`, porque os outros sete workers ficam `inativo` o tempo todo. O passo-a-passo completo está nos arquivos de [`resultados/`](resultados/).
 
 ### Cenário 1: dois workers passam direto pelo `wait`
 
@@ -212,6 +223,17 @@ Os dois workers bloqueiam corretamente (estados 5 e 7). Então a principal chama
 
 Na prática este é o cenário mais provável: as 90.000 voltas da principal dão tempo de os 9 workers bloquearem antes da linha 31.
 
+### Cenário 3: exploração completa
+
+Saída: [`resultados/cenario3_completo.txt`](resultados/cenario3_completo.txt)
+
+Aqui o TLC não procura a violação de `EscritaExclusiva`, que já foi encontrada. Ele percorre **todos** os 829.232 estados alcançáveis com 6 workers e termina sem erro nenhum. Isso confirma duas coisas:
+
+- **`PrincipalSozinha` vale.** A thread principal nunca escreve em `view[1]` junto com um worker, então a violação acontece **só entre os workers**, que é exatamente o que a propriedade do trabalho pergunta.
+- **Nenhuma execução trava.** A checagem de deadlock fica ligada e nenhum estado fica sem saída. Ou seja, nenhum worker fica preso para sempre no `wait`: todo caminho termina com todos em `fim`.
+
+Foram usados 6 workers porque o número de estados cresce cerca de 8,6 vezes a cada worker (4 → 11.096; 5 → 96.622; 6 → 829.232). Com os 9 do código seriam centenas de milhões. O resultado de `PrincipalSozinha` não depende da quantidade de workers: enquanto a principal está no laço, `view[0]` ainda vale 0 e ninguém chamou `notify`, então nenhum worker consegue passar do `wait`.
+
 ## 5. Conclusão
 
 A propriedade **"apenas um worker por vez deve acessar `view[1]` para escrita" é violada**, por dois motivos complementares:
@@ -239,17 +261,46 @@ java -jar ferramentas/tla2tools.jar -config EscritaView1.cfg EscritaView1.tla
 
 # Cenário 2: só execuções em que todo worker bloqueia no wait
 java -jar ferramentas/tla2tools.jar -config EscritaView1_notify.cfg EscritaView1.tla
+
+# Cenário 3: exploração completa
+java -jar ferramentas/tla2tools.jar -config EscritaView1_completo.cfg EscritaView1.tla
 ```
 
-Cada execução leva cerca de 2 segundos e termina com:
+Os cenários 1 e 2 levam cerca de 2 segundos cada e terminam com:
 
 ```
 Error: Invariant EscritaExclusiva is violated.
 Error: The behavior up to this point is:
 ```
 
-Em seguida vem o contraexemplo, estado por estado, igual ao dos arquivos em `resultados/`. O TLC também cria a pasta `states/` e arquivos `EscritaView1_TTrace_*`, que podem ser apagados e estão no `.gitignore`.
+Em seguida vem o contraexemplo, estado por estado, igual ao dos arquivos em `resultados/`.
+
+O cenário 3 leva cerca de 10 segundos e termina com:
+
+```
+Model checking completed. No error has been found.
+```
+
+O TLC também cria a pasta `states/` e arquivos `EscritaView1_TTrace_*`, que podem ser apagados e estão no `.gitignore`.
 
 **Conferência do modelo:** troque a linha `CONSTANT` de `EscritaView1.cfg` para `Workers = {w1}`. O TLC passa a terminar com `No error has been found`: com um único worker a propriedade vale, o que mostra que a falha vem da concorrência entre workers e não do modelo.
 
 **No VS Code:** com a extensão *TLA+* (`tlaplus.vscode-ide`), abra `EscritaView1.tla` e rode o comando **TLA+: Check model with TLC**. Ele usa o `EscritaView1.cfg` automaticamente.
+
+### Pelo TLA+ Toolbox (interface gráfica)
+
+O Toolbox é o programa gráfico oficial do TLA+. Ele não lê os arquivos `.cfg`, por isso a configuração é feita à mão:
+
+1. Baixe o Toolbox na [página da versão 1.8.0 do TLA+](https://github.com/tlaplus/tlaplus/releases/tag/v1.8.0); no Windows, o arquivo é `TLAToolbox-1.8.0-win32.win32.x86_64.zip`. Descompacte e abra o `toolbox.exe`. Ele já traz o próprio Java.
+2. Vá em **File → Open Spec → Add New Spec...**, escolha `EscritaView1.tla` em *Root-module file* e clique em **Finish**.
+3. Vá em **TLC Model Checker → New Model...** e confirme o nome sugerido.
+4. Na aba **Model Overview**, configure:
+   - *What is the behavior spec?*: escolha **Temporal formula** e escreva `Spec`.
+   - *What is the model?*: dê dois cliques em `Workers`, marque **Set of model values** e escreva `{w1, w2, w3, w4, w5, w6, w7, w8, w9}`.
+   - *What to check?*: deixe **Deadlock** marcado e, em **Invariants**, adicione `TypeOK` e `EscritaExclusiva`.
+5. Clique no botão verde ▶ (*Run TLC*). A violação e o passo-a-passo aparecem na janela **TLC Errors**.
+
+Os outros cenários usam o mesmo modelo, com uma mudança cada:
+
+- **Cenário 2:** na aba **Spec Options**, chamada *Advanced Options* em versões antigas, escreva `SoPassaQuemBloqueou` em **State Constraint**.
+- **Cenário 3:** use `{w1, w2, w3, w4, w5, w6}` em `Workers` e troque o invariante `EscritaExclusiva` por `PrincipalSozinha`.

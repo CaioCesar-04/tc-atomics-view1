@@ -203,6 +203,12 @@ EscritaExclusiva ==
     \A a, b \in Workers :
         (pc[a] = "escrevendo" /\ pc[b] = "escrevendo") => a = b
 
+\* PROPRIEDADE AUXILIAR (verificada no cenario 3)
+\* Enquanto a thread principal executa o laco que escreve em view[1]
+\* (linhas 26-30), nenhum worker esta escrevendo em view[1].
+PrincipalSozinha ==
+    main = "incrementa" => \A w \in Workers : pc[w] # "escrevendo"
+
 \* Usado apenas em EscritaView1_notify.cfg (cenario 2). Descarta os estados
 \* em que um worker esta prestes a executar Atomics.wait com view[0] = 1,
 \* ou seja, os que o deixariam passar direto pelo wait. Sobram so as

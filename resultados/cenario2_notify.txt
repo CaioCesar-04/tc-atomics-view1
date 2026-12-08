@@ -1,15 +1,15 @@
 TLC2 Version 2026.12.06.053005 (rev: ee917f6)
 Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
 (Use the -nowarning option to disable this warning.)
-Running breadth-first search Model-Checking with fp 87 and seed 5223311261510688119 with 1 worker on 16 cores with 4018MB heap and 64MB offheap memory [pid: 37672] (Windows 11 10.0 amd64, Microsoft 17.0.18 64bit, MSBDiskFPSet, DiskStateQueue).
+Running breadth-first search Model-Checking with fp 81 and seed -8268935378627782221 with 1 worker on 16 cores with 4018MB heap and 64MB offheap memory [pid: 38228] (Windows 11 10.0 amd64, Microsoft 17.0.18 64bit, MSBDiskFPSet, DiskStateQueue).
 Parsing file C:\Users\caioc\OneDrive\Área de Trabalho\Trabalho TC\tc-atomics-view1\EscritaView1.tla
-Parsing file C:\Users\caioc\AppData\Local\Temp\tlc-15823928468492746937\Naturals.tla (jar:file:/C:/Users/caioc/OneDrive/%c3%81rea%20de%20Trabalho/Trabalho%20TC/tc-atomics-view1/ferramentas/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
-Parsing file C:\Users\caioc\AppData\Local\Temp\tlc-15823928468492746937\FiniteSets.tla (jar:file:/C:/Users/caioc/OneDrive/%c3%81rea%20de%20Trabalho/Trabalho%20TC/tc-atomics-view1/ferramentas/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file C:\Users\caioc\AppData\Local\Temp\tlc-15823928468492746937\_TLCTrace.tla (jar:file:/C:/Users/caioc/OneDrive/%c3%81rea%20de%20Trabalho/Trabalho%20TC/tc-atomics-view1/ferramentas/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file C:\Users\caioc\AppData\Local\Temp\tlc-15823928468492746937\Sequences.tla (jar:file:/C:/Users/caioc/OneDrive/%c3%81rea%20de%20Trabalho/Trabalho%20TC/tc-atomics-view1/ferramentas/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
-Parsing file C:\Users\caioc\AppData\Local\Temp\tlc-15823928468492746937\TLC.tla (jar:file:/C:/Users/caioc/OneDrive/%c3%81rea%20de%20Trabalho/Trabalho%20TC/tc-atomics-view1/ferramentas/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
-Parsing file C:\Users\caioc\AppData\Local\Temp\tlc-15823928468492746937\TLCExt.tla (jar:file:/C:/Users/caioc/OneDrive/%c3%81rea%20de%20Trabalho/Trabalho%20TC/tc-atomics-view1/ferramentas/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
-Parsing file C:\Users\caioc\AppData\Local\Temp\tlc-15823928468492746937\Integers.tla (jar:file:/C:/Users/caioc/OneDrive/%c3%81rea%20de%20Trabalho/Trabalho%20TC/tc-atomics-view1/ferramentas/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file C:\Users\caioc\AppData\Local\Temp\tlc-2455271727552899127\Naturals.tla (jar:file:/C:/Users/caioc/OneDrive/%c3%81rea%20de%20Trabalho/Trabalho%20TC/tc-atomics-view1/ferramentas/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\caioc\AppData\Local\Temp\tlc-2455271727552899127\FiniteSets.tla (jar:file:/C:/Users/caioc/OneDrive/%c3%81rea%20de%20Trabalho/Trabalho%20TC/tc-atomics-view1/ferramentas/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\caioc\AppData\Local\Temp\tlc-2455271727552899127\_TLCTrace.tla (jar:file:/C:/Users/caioc/OneDrive/%c3%81rea%20de%20Trabalho/Trabalho%20TC/tc-atomics-view1/ferramentas/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file C:\Users\caioc\AppData\Local\Temp\tlc-2455271727552899127\Sequences.tla (jar:file:/C:/Users/caioc/OneDrive/%c3%81rea%20de%20Trabalho/Trabalho%20TC/tc-atomics-view1/ferramentas/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\caioc\AppData\Local\Temp\tlc-2455271727552899127\TLC.tla (jar:file:/C:/Users/caioc/OneDrive/%c3%81rea%20de%20Trabalho/Trabalho%20TC/tc-atomics-view1/ferramentas/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\caioc\AppData\Local\Temp\tlc-2455271727552899127\TLCExt.tla (jar:file:/C:/Users/caioc/OneDrive/%c3%81rea%20de%20Trabalho/Trabalho%20TC/tc-atomics-view1/ferramentas/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\caioc\AppData\Local\Temp\tlc-2455271727552899127\Integers.tla (jar:file:/C:/Users/caioc/OneDrive/%c3%81rea%20de%20Trabalho/Trabalho%20TC/tc-atomics-view1/ferramentas/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
 Semantic processing of module Naturals
 Semantic processing of module Sequences
 Semantic processing of module FiniteSets
@@ -21,9 +21,9 @@ Semantic processing of module EscritaView1
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module EscritaView1
-Starting... (2026-12-08 18:14:57)
+Starting... (2026-12-08 19:13:12)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-08 18:14:57.
+Finished computing initial states: 1 distinct state generated at 2026-12-08 19:13:12.
 Error: Invariant EscritaExclusiva is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -171,5 +171,5 @@ State 11: <Store0(w2) line 145, col 5 to line 148, col 21 of module EscritaView1
 
 74114 states generated, 14532 distinct states found, 5876 states left on queue.
 The depth of the complete state graph search is 11.
-Finished in 00s at (2026-12-08 18:14:58)
-Trace exploration spec path: .\EscritaView1_TTrace_1796764497.tla
+Finished in 00s at (2026-12-08 19:13:12)
+Trace exploration spec path: .\EscritaView1_TTrace_1796767991.tla
