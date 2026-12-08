@@ -1,0 +1,7 @@
+# Arquivos gerados pelo TLC a cada execucao
+states/
+*_TTrace_*.tla
+*_TTrace_*.bin
+
+# TLA+ Toolbox
+*.toolbox/
